@@ -1,0 +1,26 @@
+class Solution {
+public:
+    int longestConsecutive(vector<int>& nums) {
+        unordered_map<int,int> mpp;
+
+        for(auto it : nums){
+            mpp[it]++;
+        }
+        int ans=0 ;
+
+        for(auto it : nums){
+            int cnt=0;
+            if(mpp.find(it-1) == mpp.end()){
+                int vl = it;
+                while(mpp.find(vl) != mpp.end()){
+                    cnt++;
+                    vl++;
+                }
+                ans = max(ans,cnt);
+            }
+        }
+
+        return ans;
+
+    }
+};
