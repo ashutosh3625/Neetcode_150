@@ -1,0 +1,40 @@
+class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+
+        sort(nums.begin(),nums.end());
+        
+        int n = nums.size();
+        unordered_map<int,int> mpp;
+        vector<vector<int>> ans;
+
+        set<vector<int>> stt;
+
+        for(int i=0; i<n; i++){
+            mpp[nums[i]]++;
+        }
+
+        for(int i=0; i<n; i++){
+            mpp[nums[i]]--;
+            if(i > 0 && nums[i-1] == nums[i]) continue;
+            int target = -nums[i];
+            for(int j=i+1; j<n; j++){
+
+                int req = target - nums[j];
+                if(req < nums[j]) continue;
+                mpp[nums[j]]--;
+                if(mpp[req] > 0){
+                    vector<int> temp = {nums[i],nums[j],req};
+                    stt.insert(temp);
+                }
+                mpp[nums[j]]++;
+            }
+            mpp[nums[i]]++;
+        }
+
+        for(auto it : stt){
+            ans.push_back(it);
+        }
+        return ans;
+    }
+};
