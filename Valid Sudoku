@@ -1,0 +1,55 @@
+class Solution {
+public:
+    bool ValidOrNot(int i,int j,vector<vector<int>>& vis,vector<vector<char>>& board){
+        unordered_set<char> stt;
+        for(int row=i; row<i+3; row++){
+            for(int col=j; col<j+3; col++){
+                if(stt.find(board[row][col]) != stt.end()){
+                    return 0;
+                }
+                vis[row][col] = 1;
+              if(board[row][col] >= 49 && board[row][col] <= 57)  stt.insert(board[row][col]);
+            }
+        }
+        return 1;
+    }
+    bool isValidSudoku(vector<vector<char>>& board) {
+        int m  = board.size();
+
+        for(int row=0; row<m; row++){
+
+            unordered_set<char> stt;
+
+            for(int col=0; col<m; col++){
+                if(stt.find(board[row][col]) != stt.end()){
+                    return 0;
+                }
+                if(board[row][col] >= 49 && board[row][col] <= 57) stt.insert(board[row][col]);
+            }
+        }
+
+        for(int col=0; col<m; col++){
+            unordered_set<char> mpp;
+            for(int row=0; row<m; row++){
+                if(mpp.find(board[row][col]) != mpp.end()){
+                    return 0;
+                }
+                if(board[row][col] >= 49 && board[row][col] <= 57) mpp.insert(board[row][col]);
+            }
+        }
+
+        vector<vector<int>> vis(9,vector<int>(9,-1));
+
+        for(int i=0; i<9; i++){
+            for(int j=0; j<9; j++){
+                if(vis[i][j] == -1){
+                    bool fl  = ValidOrNot(i,j,vis,board);
+                    if(fl == 0) return 0;
+                }
+            }
+        }
+
+        return 1;
+
+    }
+};
